@@ -48,12 +48,12 @@
 |-----------|---------|---------|
 | Node.js | 22.x LTS | JavaScript runtime |
 | Express | 4.x | HTTP API server |
-| better-sqlite3 | 9.x | SQLite driver (synchronous, no async overhead) |
+| @libsql/client | ^0.14.0 | SQLite driver (pure-JS/WASM alternative, local file-based) |
 | cors | 2.x | Allows frontend on :5173 to call backend on :3001 |
 
 > **Why Express over FastAPI?** Both are valid. Express was chosen to keep the entire stack in one language (TypeScript/JavaScript). This reduces cognitive overhead and means one ecosystem for debugging, tooling, and hiring. FastAPI would require Python context-switching.
 
-> **Why better-sqlite3 over an ORM?** For a single-user local app, the simplicity of direct SQL queries is a feature, not a limitation. ORMs add abstraction and complexity that we'd spend time learning instead of building. We write SQL directly — which also teaches you valuable database skills.
+> **Why @libsql/client over better-sqlite3 or an ORM?** better-sqlite3 requires a native build toolchain (Python + node-gyp) which failed in this environment (see docs/BUG_LOG.md BUG-002), so @libsql/client was adopted instead as a pure-JS/WASM alternative with the same SQLite file-based local-first model. For a single-user local app, the simplicity of direct SQL queries is a feature, not a limitation. ORMs add abstraction and complexity that we'd spend time learning instead of building. We write SQL directly — which also teaches you valuable database skills.
 
 ### Infrastructure
 | Component | Details |

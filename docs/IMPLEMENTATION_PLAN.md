@@ -1,6 +1,8 @@
 # Implementation Plan
 ## Cyber Focus Coach
 
+> **Note:** Superseded by [engineering_handover.md](../engineering_handover.md) as of 2026-07-21 — milestone numbering below does not match the handover doc and should not be used for status tracking. Kept for historical reference only.
+
 Full milestone breakdown for the MVP build.  
 Each milestone is 30–90 minutes of focused work.
 

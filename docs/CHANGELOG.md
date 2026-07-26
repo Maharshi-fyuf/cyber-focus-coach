@@ -9,24 +9,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-- Git repository initialized
-- `.gitignore` for Node.js, SQLite, OS files
-- `docs/` directory with 16 documentation files:
-  - PRD.md, TRD.md, ARCHITECTURE.md, DATABASE_SCHEMA.md
-  - DECISIONS.md (6 decisions recorded)
-  - DEVELOPMENT_LOG.md, BUG_LOG.md, POSTMORTEMS.md
-  - CHANGELOG.md, API.md, ROADMAP.md, SETUP.md
-  - CONTRIBUTING.md, GLOSSARY.md, APP_FLOW.md, IMPLEMENTATION_PLAN.md
+---
 
-### Pending (blocked on Node.js installation)
-- React + Vite + TypeScript frontend scaffold
-- Node.js + Express backend scaffold
-- SQLite database schema and seed
-- npm workspaces monorepo setup
+## [0.1.0] - Post Milestone 7
+
+### Added
+- Monorepo scaffold (client, server, shared workspaces)
+- SQLite schema + seed data implemented via `@libsql/client`
+- Session lifecycle API (`start`, `pause`, `resume`, `end`) with single-active-session enforcement
+- Data endpoints for dashboard, roadmap, logs, and streaks
+- Zustand session store (`useSessionStore`) synchronizing frontend state with backend
+- Focus Engine with three detectors (Visibility, Window Focus, Idle) and 10s grace-period auto-pause
+- Quiz backend endpoints (no frontend yet)
+- Settings backend endpoints (no frontend yet)
 
 ---
 
 ## Version History
 
-_(No releases yet — project in pre-alpha)_
+- **0.1.0**: Working MVP (Post Milestone 7)
+

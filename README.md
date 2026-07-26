@@ -52,10 +52,9 @@ All documentation lives in [`docs/`](./docs/):
 
 ## Status
 
-**Phase:** Pre-alpha — Foundation complete, awaiting Node.js installation  
-**Blocker:** Node.js LTS must be installed to proceed with code
+**Phase:** Working MVP, post-Milestone-7 (session lifecycle, roadmap, focus engine, dashboard, streaks all implemented and functional)
 
-See [docs/IMPLEMENTATION_PLAN.md](./docs/IMPLEMENTATION_PLAN.md) for the full milestone roadmap.
+See [engineering_handover.md](./engineering_handover.md) as the current source of truth for status going forward instead of restating milestone details in the README.
 
 ---
 

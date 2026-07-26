@@ -44,17 +44,10 @@ cyber-focus-coach/               ← Monorepo root
 │   ├── src/
 │   │   ├── components/          ← Reusable UI components
 │   │   ├── pages/               ← Route-level page components
-│   │   ├── features/            ← Feature modules (session, roadmap, etc.)
-│   │   │   ├── focus/           ← Focus Engine
-│   │   │   ├── session/         ← Session state machine
-│   │   │   ├── roadmap/         ← Topic management
-│   │   │   ├── logs/            ← Daily journal
-│   │   │   ├── streaks/         ← Streak computation
-│   │   │   └── tutor/           ← Hint system
-│   │   ├── store/               ← Zustand global store
-│   │   ├── hooks/               ← Custom React hooks
-│   │   ├── api/                 ← API client (fetch wrappers)
-│   │   └── types/               ← TypeScript type definitions
+│   │   ├── engine/              ← Focus Engine
+│   │   │   └── detectors/       ← Visibility, Window Focus, Idle detectors
+│   │   ├── stores/              ← Zustand global stores
+│   │   └── hooks/               ← Custom React hooks
 │   └── public/
 │
 ├── server/                      ← Node.js + Express backend
@@ -150,15 +143,15 @@ computeConfidence(signals) → score: 0-100
 | Module | Status | Notes |
 |--------|--------|-------|
 | Git Repository | ✅ Done | Initialized, main branch |
-| Documentation | 🔄 In Progress | Writing now |
-| Project Scaffold | ⏳ Blocked | Waiting for Node.js |
-| Frontend - React/Vite | ⏳ Blocked | Waiting for Node.js |
-| Backend - Express | ⏳ Blocked | Waiting for Node.js |
-| Database - SQLite | ⏳ Blocked | Waiting for Node.js |
-| Focus Engine | ⏳ Blocked | Waiting for Node.js |
-| UI Components | ⏳ Blocked | Waiting for Node.js |
-| Pages | ⏳ Blocked | Waiting for Node.js |
-| Testing | ⏳ Not started | Milestone 6 |
+| Documentation | ✅ Done | Up to date |
+| Project Scaffold | ✅ Done | npm workspaces monorepo |
+| Frontend - React/Vite | ✅ Done | Fully operational |
+| Backend - Express | ✅ Done | REST API operational |
+| Database - SQLite | ✅ Done | Schema & seed data implemented via @libsql/client |
+| Focus Engine | ✅ Done | Visibility, Window Focus & Idle detectors active |
+| UI Components | ✅ Done | Reusable library built |
+| Pages | ✅ Done | Dashboard, Session, Roadmap views active |
+| Testing | ⏳ Not started | Zero automated tests exist |
 
 ---
 

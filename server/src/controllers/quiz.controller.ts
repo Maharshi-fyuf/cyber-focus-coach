@@ -46,7 +46,7 @@ export const submitQuizAttempt = async (req: Request, res: Response) => {
 
         await db.execute({
             sql: `
-                INSERT INTO quiz_attempts (id, user_id, quiz_id, selected_option, is_correct, created_at)
+                INSERT INTO quiz_attempts (id, user_id, quiz_id, selected_option, is_correct, attempted_at)
                 VALUES (?, ?, ?, ?, ?, ?)
             `,
             args: [crypto.randomUUID(), DEFAULT_USER_ID, quizId, selected_option, isCorrect ? 1 : 0, new Date().toISOString()]

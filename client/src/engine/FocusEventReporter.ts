@@ -3,13 +3,13 @@ import type { FocusEventPayload } from './FocusEngine';
 
 /**
  * Subscribes to the FocusEngine and persists every event to the backend
- * via POST /api/focus. Fire-and-forget — errors are logged but never block.
+ * via POST /api/focus-event. Fire-and-forget — errors are logged but never block.
  *
  * Returns an unsubscribe function for cleanup.
  */
 export function createFocusEventReporter(sessionId: string): () => void {
   const unsubscribe = FocusEngine.subscribe((event: FocusEventPayload) => {
-    fetch('/api/focus', {
+    fetch('/api/focus-event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

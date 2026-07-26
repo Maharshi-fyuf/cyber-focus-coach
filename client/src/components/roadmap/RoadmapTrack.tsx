@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import type { RoadmapTopic } from '@cyber-focus-coach/shared';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Lock, CheckCircle2, ChevronRight, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useSessionStore } from '../../stores/useSessionStore';
+import { QuizModal } from './QuizModal';
 
 interface RoadmapTrackProps {
   topics: RoadmapTopic[];
@@ -13,6 +15,7 @@ interface RoadmapTrackProps {
 export function RoadmapTrack({ topics, onCompleteTopic }: RoadmapTrackProps) {
   const navigate = useNavigate();
   const { startSession, loading } = useSessionStore();
+  const [quizTopicId, setQuizTopicId] = useState<number | null>(null);
 
   const handleStartTopic = async (topicId: number) => {
     await startSession(topicId);
@@ -70,8 +73,8 @@ export function RoadmapTrack({ topics, onCompleteTopic }: RoadmapTrackProps) {
                   <Button variant="primary" onClick={() => handleStartTopic(topic.id)} disabled={loading}>
                     START FOCUS
                   </Button>
-                  <Button variant="secondary" onClick={() => onCompleteTopic(topic.id)}>
-                    MARK COMPLETE <ChevronRight size={16} style={{ marginLeft: '4px' }} />
+                  <Button variant="secondary" onClick={() => setQuizTopicId(topic.id)}>
+                    TAKE QUIZ <ChevronRight size={16} style={{ marginLeft: '4px' }} />
                   </Button>
                 </>
               )}
@@ -82,6 +85,19 @@ export function RoadmapTrack({ topics, onCompleteTopic }: RoadmapTrackProps) {
           </Card>
         );
       })}
+      {quizTopicId !== null && (() => {
+        const activeTopic = topics.find(t => t.id === quizTopicId);
+        return activeTopic ? (
+          <QuizModal
+            key={quizTopicId}
+            topicId={quizTopicId}
+            topicTitle={activeTopic.title}
+            onPassed={() => { onCompleteTopic(quizTopicId); setQuizTopicId(null); }}
+            onClose={() => setQuizTopicId(null)}
+          />
+        ) : null;
+      })()}
     </div>
   );
 }
+
