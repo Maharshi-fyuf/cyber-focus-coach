@@ -1,6 +1,6 @@
+import './env.js';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import type { HealthResponse } from '@cyber-focus-coach/shared';
 import sessionRoutes from './routes/session.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
@@ -10,8 +10,6 @@ import streakRoutes from './routes/streak.routes.js';
 import quizRoutes from './routes/quiz.routes.js';
 import settingsRoutes from './routes/settings.routes.js';
 import focusRoutes from './routes/focus.routes.js';
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3001;
