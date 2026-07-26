@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build -w shared && npm run build -w client",
+  "buildCommand": "cd shared && npm run build && cd ../client && npm run build",
   "outputDirectory": "client/dist",
   "installCommand": "npm install"
 }
