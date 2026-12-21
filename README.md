@@ -62,5 +62,5 @@ See [engineering_handover.md](./engineering_handover.md) as the current source o
 
 - **Frontend:** React 18 + TypeScript + Vite + Zustand
 - **Backend:** Node.js + Express + TypeScript
-- **Database:** SQLite via better-sqlite3
+- **Database:** SQLite via libSQL (@libsql/client)
 - **Dev:** localhost:5173 (client) + localhost:3001 (server)
