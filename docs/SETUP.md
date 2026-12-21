@@ -21,10 +21,8 @@ You need the following installed before beginning:
 1. Go to https://nodejs.org/en/download
 2. Download **Windows Installer (.msi) — LTS**
 3. Run installer
-4. On the "Tools for Native Modules" screen: **check the box**  
-   (This installs `node-gyp`, build tools, and Chocolatey — required for `better-sqlite3`)
-5. After installation completes, restart your terminal
-6. Verify:
+4. After installation completes, restart your terminal
+5. Verify:
    ```bash
    node --version   # should show v22.x.x
    npm --version    # should show 10.x.x
@@ -90,24 +88,18 @@ Run from the **project root**:
 | `npm run dev:server` | Start only the backend |
 | `npm run build` | Build both packages for production |
 | `npm run db:setup` | Initialize SQLite schema + seed |
-| `npm run db:reset` | Drop and recreate the database |
-| `npm run test` | Run all tests |
-| `npm run lint` | Run ESLint across all packages |
+| `npm run db:reset -w server` | Drop and recreate the database |
 | `npm run typecheck` | TypeScript type checking |
 
 ---
 
 ## Common Issues
 
-### `better-sqlite3` fails to build
-**Cause:** node-gyp build tools not installed  
-**Fix:** Reinstall Node.js and check "Automatically install tools" on the Tools screen
-
 ### Port 5173 already in use
 **Fix:** `npx kill-port 5173` or change the port in `client/vite.config.ts`
 
 ### Database is empty after setup
-**Fix:** Run `npm run db:reset` to drop and reseed
+**Fix:** For disposable local data only, run `npm run db:reset -w server` to drop and reseed
 
 ### Camera permission denied
 **Expected behavior.** Camera is optional. Enable it in Settings → Focus Detection → Camera toggle.
